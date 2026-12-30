@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colours read from theme tokens so dark mode can swap them (see :root and html.dark below). */
+  --color-white: #ffffff;
+  --color-surface: var(--c-surface);
+  --color-navy: var(--c-navy);
+  --color-blue: #1f7fbf;
+  --color-teal: #2bc4b4;
+  --color-soft: var(--c-soft);
+  --color-mist: var(--c-mist);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-link: var(--c-link);
+  --color-field: var(--c-field);
+  --color-tint: var(--c-tint);
+
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --shadow-card: 0 1px 2px rgb(11 42 74 / 0.04), 0 14px 34px -18px rgb(11 42 74 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(11 42 74 / 0.05), 0 28px 56px -24px rgb(31 127 191 / 0.34);
+  --shadow-menu: 0 30px 70px -30px rgb(11 42 74 / 0.3);
+}
+
+/* Light theme (the brand default). */
+:root {
+  color-scheme: light;
+  --c-surface: #ffffff;
+  --c-navy: #0b2a4a;
+  --c-soft: #f5f8fb;
+  --c-mist: #eaf5fc;
+  --c-hero-glow: #e9f5fc;
+  --c-line: #e4edf3;
+  --c-field: #cfdde8;
+  --c-ink: #46607a;
+  --c-link: #15679d;
+  --c-tint: #e6f8f5;
+}
+
+/* Dark theme: applied by the toggle in the header, or by the saved choice before first paint. */
+html.dark {
+  color-scheme: dark;
+  --c-surface: #0b1826;
+  --c-navy: #e7eff7;
+  --c-soft: #0f2034;
+  --c-mist: #132b44;
+  --c-hero-glow: #112a42;
+  --c-line: #1f3a56;
+  --c-field: #2d4b69;
+  --c-ink: #a7bccf;
+  --c-link: #7fcaf2;
+  --c-tint: #0e2f33;
+}
+
+/* Language-specific fonts: Latin fonts have no Tamil or Devanagari glyphs, so use the system's Indic fonts. */
+html:lang(ta) {
+  --font-sans: "Nirmala UI", "Latha", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nirmala UI", "Latha", ui-sans-serif, system-ui, sans-serif;
+}
+html:lang(hi) {
+  --font-sans: "Nirmala UI", "Mangal", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nirmala UI", "Mangal", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--c-surface);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: rgb(43 196 180 / 0.28);
+  }
+  [id] {
+    scroll-margin-top: 100px;
+  }
+}
+
+@layer components {
+  .shell {
+    width: min(100% - 2.5rem, 76rem);
+    margin-inline: auto;
+  }
+  .section {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+  .h-display {
+    font-size: clamp(2.45rem, 5.4vw, 4.25rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.038em;
+  }
+  .h-section {
+    font-size: clamp(1.95rem, 3.6vw, 2.9rem);
+    line-height: 1.12;
+    font-weight: 750;
+  }
+  .h-card {
+    font-size: 1.18rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  .lead {
+    font-size: clamp(1.04rem, 1.4vw, 1.18rem);
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+  .tech-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+  }
+  /* Brand gradient, darkened slightly so large text stays readable on white. */
+  .text-flow {
+    background: linear-gradient(110deg, #1b70ab, #1f7fbf 40%, #159f91);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .surface {
+    background: var(--c-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+  .field {
+    width: 100%;
+    border: 1px solid var(--c-field);
+    border-radius: 0.75rem;
+    background: var(--c-surface);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--color-navy);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field:focus {
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 4px rgb(31 127 191 / 0.13);
+    outline: none;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #c2410c;
+  }
+  .grid-dots {
+    background-image: radial-gradient(rgb(31 127 191 / 0.17) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+}
+
+/* Pointer-follow highlight used by SpotlightCard. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgb(43 196 180 / 0.13), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.spotlight:hover,
+.spotlight:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgb(31 127 191 / 0.34);
+}
+.spotlight:hover::before,
+.spotlight:focus-within::before {
+  opacity: 1;
+}
+
+/* Flowing water-inspired line movement. */
+@keyframes stream {
+  to {
+    stroke-dashoffset: -640;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+@keyframes pulse-node {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.flow-dash {
+  stroke-dasharray: 60 260;
+  animation: stream 9s linear infinite;
+}
+.drift {
+  animation: drift 7s ease-in-out infinite;
+}
+.pulse-node {
+  animation: pulse-node 3.2s ease-in-out infinite;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Entrance animations are server-rendered hidden; show them immediately. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Page transition */
+@keyframes page-enter {
+  from {
+    opacity: 0.001;
+    transform: translateY(10px);
+  }
+}
+.page-enter {
+  animation: page-enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+.word-rise {
+  animation: word-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes wave {
+  50% {
+    transform: scaleY(0.4);
+  }
+}
+.wave-bar {
+  animation: wave 1.4s ease-in-out infinite;
+}
+
+/* Data travelling along workflow connectors: vertical on small screens, horizontal on large. */
+.flow-dot {
+  left: -3px;
+  top: 0;
+}
+.flow-dot-on {
+  animation: travel-y 1.2s ease-in-out infinite;
+}
+@keyframes travel-y {
+  from {
+    top: 0;
+  }
+  to {
+    top: calc(100% - 8px);
+  }
+}
+@media (min-width: 64rem) {
+  .flow-dot {
+    top: -3px;
+    left: 0;
+  }
+  .flow-dot-on {
+    animation-name: travel-x;
+  }
+}
+@keyframes travel-x {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 8px);
+  }
+}
+
+/* Industry illustrations (components/industries/IndustryArt). All motion stops under reduced motion. */
+.ia {
+  transform-origin: 50% 60%;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.spotlight:hover .ia,
+.spotlight:focus-within .ia {
+  transform: scale(1.05);
+}
+@keyframes ia-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.ia-float {
+  animation: ia-float 5.5s ease-in-out infinite;
+}
+@keyframes ia-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.ia-bob {
+  animation: ia-bob 4.6s ease-in-out infinite;
+}
+@keyframes ia-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.ia-dash {
+  stroke-dasharray: 5 7;
+  animation: ia-dash 1.6s linear infinite;
+}
+@keyframes ia-trace {
+  0% {
+    stroke-dashoffset: 120;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.ia-trace {
+  stroke-dasharray: 120;
+  animation: ia-trace 3.4s ease-in-out infinite;
+}
+@keyframes ia-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ia-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ia-spin 24s linear infinite;
+}
+.ia-spin-rev {
+  animation-direction: reverse;
+}
+@keyframes ia-bar {
+  50% {
+    transform: scaleY(1);
+  }
+  0%,
+  100% {
+    transform: scaleY(0.82);
+  }
+}
+.ia-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ia-bar 3.8s ease-in-out infinite;
+}
+@keyframes ia-ping {
+  from {
+    transform: scale(0.45);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.ia-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ia-ping 2.8s ease-out infinite;
+}
+@keyframes ia-swing {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+.ia-swing {
+  animation: ia-swing 3.4s ease-in-out infinite;
+}
+@keyframes ia-meridian {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  25%,
+  75% {
+    transform: scaleX(0.62);
+  }
+  50% {
+    transform: scaleX(0.04);
+  }
+}
+.ia-meridian {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ia-meridian 8.8s ease-in-out infinite;
+}
+@keyframes ia-orbit {
+  to {
+    offset-distance: 100%;
+  }
+}
+.ia-orbit {
+  offset-rotate: auto;
+  animation: ia-orbit 9s linear infinite;
+}
+@keyframes ia-drive {
+  50% {
+    transform: translateY(-1.2px);
+  }
+}
+.ia-drive {
+  animation: ia-drive 0.9s ease-in-out infinite;
+}
+
+/* The wordmark is navy on light backgrounds; on dark it is drawn white. */
+html.dark .wordmark {
+  filter: brightness(0) invert(1);
+}
+
+/* Pillar and build-journey motion */
+.pm-flow { stroke-dasharray: 6 6; animation: pm-flow 1.2s linear infinite; }
+.pm-pulse { animation: pm-pulse 2.4s ease-in-out infinite; }
+.pm-spin, .pm-pulse, .pm-grow, .pm-type { transform-box: fill-box; transform-origin: center; }
+.pm-spin { animation: pm-spin 4s linear infinite; }
+.pm-draw { stroke-dasharray: 1; animation: pm-draw 3.6s ease-in-out infinite both; }
+.pm-grow { transform-origin: bottom; animation: pm-grow 3.6s ease-in-out infinite both; }
+.pm-type { transform-origin: left; animation: pm-type 4s ease-out infinite both; }
+.bj-wire { width: 3px; height: 2rem; background: repeating-linear-gradient(180deg, #2bc4b4 0 6px, transparent 6px 12px); animation: bj-down 0.8s linear infinite; }
+@media (min-width: 768px) { .bj-wire { width: 100%; height: 3px; background: repeating-linear-gradient(90deg, #2bc4b4 0 6px, transparent 6px 12px); animation-name: bj-right; } }
+.bj-core { animation: bj-glow 2.4s ease-in-out infinite; }
+.bj-in { animation: bj-in 0.5s ease-out; }
+@keyframes pm-flow { to { stroke-dashoffset: -12; } }
+@keyframes pm-pulse { 50% { transform: scale(1.18); } }
+@keyframes pm-spin { to { transform: rotate(360deg); } }
+@keyframes pm-draw { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes pm-grow { 0% { transform: scaleY(0.15); } 35%, 85% { transform: scaleY(1); } 100% { transform: scaleY(0.15); } }
+@keyframes pm-type { 0% { transform: scaleX(0); } 30%, 100% { transform: scaleX(1); } }
+@keyframes bj-right { to { background-position: 12px 0; } }
+@keyframes bj-down { to { background-position: 0 12px; } }
+@keyframes bj-glow { 50% { box-shadow: 0 0 36px -6px #2bc4b4; } }
+@keyframes bj-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .pm-flow, .pm-pulse, .pm-spin, .pm-draw, .pm-grow, .pm-type, .bj-wire, .bj-core, .bj-in { animation: none; } }
+
+/* Flowing Intelligence motion tokens */
+:root { --flow-ease: cubic-bezier(0.22, 1, 0.36, 1); --flow-fast: 0.2s; --flow-slow: 0.8s; --flow-glow: 0 0 6px rgb(43 196 180 / 0.7); }
+.story-flow { stroke-dasharray: 6 8; animation: story-flow 1s linear infinite; }
+.story-spin { transform-box: fill-box; transform-origin: center; animation: story-spin 9s linear infinite; }
+.story-paused * { animation-play-state: paused !important; }
+@keyframes story-flow { to { stroke-dashoffset: -14; } }
+@keyframes story-spin { to { transform: rotate(360deg); } }
