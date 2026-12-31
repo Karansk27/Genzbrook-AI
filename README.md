@@ -32,7 +32,7 @@ See `.env.example`. Put real values in `.env.local` (local) or in Vercel (produc
 
 | Variable | Needed for |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap |
+| `NEXT_PUBLIC_SITE_URL` | https://genzbrook-ai.vercel.app |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Database content, admin sign-in |
 | `SUPABASE_SECRET_KEY` | Saving form submissions. **Server only. Never prefix with `NEXT_PUBLIC_`.** |
 | `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` | Email notifications |
